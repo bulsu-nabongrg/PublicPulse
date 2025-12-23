@@ -1,0 +1,31 @@
+import { serverAPI } from "../request/serverAPI";
+
+export const authAPI = serverAPI.injectEndpoints({
+  endpoints: (builder) => ({
+    pasok: builder.mutation({
+      query: (payload) => ({
+        url: "/login",
+        method: "POST",
+        body: payload,
+      }),
+    }),
+    palitPassword: builder.mutation({
+      query: (payload) => ({
+        url: `change_password/${payload?.id}`,
+        method: "PATCH",
+        body: payload,
+      }),
+    }),
+
+    logout: builder.mutation({
+      query: (payload) => ({
+        url: "/logout",
+        method: "POST",
+        body: payload,
+      }),
+    }),
+  }),
+});
+
+export const { usePasokMutation, usePalitPasswordMutation, useLogoutMutation } =
+  authAPI;
